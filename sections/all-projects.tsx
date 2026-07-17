@@ -59,7 +59,7 @@ export default function AllProjects({
             {/* projects */}
             <div className="grid grid-cols-2 gap-2 sm:gap-3 md:gap-10 max-md:space-y-7">
                 {filtered.map((project, index) => (
-                    <ProjectCard key={project.id} project={project} index={index} />
+                    <ProjectCard key={`${currentType ?? "all"}-${project.id}`} project={project} index={index} />
                 ))}
             </div>
         </>
