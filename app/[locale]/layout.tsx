@@ -1,4 +1,5 @@
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
+import { Analytics } from "@vercel/analytics/next";
 import { notFound } from 'next/navigation';
 import { ThemeProvider } from 'next-themes';
 import { routing } from '@/lib/localization/routing';
@@ -42,6 +43,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         defaultTheme="system"
         enableSystem
       >
+        <Analytics />
         {children}
       </ThemeProvider>
     </NextIntlClientProvider>
