@@ -1,9 +1,9 @@
 import { useTranslations } from "next-intl";
-import emailjs from "@emailjs/browser";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { toasterError, toasterSuccess } from "@/components/toaster/toaster";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { SendEmail } from "@/actions/contact";
 
 export default function useFormLogic() {
 
@@ -39,14 +39,9 @@ export default function useFormLogic() {
         resolver: zodResolver(formSchema),
     });
 
-    const onSubmit = async (_: FormValues, e?: React.BaseSyntheticEvent) => {
+    const onSubmit = async (data: FormValues) => {
         try {
-            await emailjs.sendForm(
-                process.env.NEXT_PUBLIC_SERVICE_ID!,
-                process.env.NEXT_PUBLIC_TEMPLATE_ID!,
-                e?.target,
-                process.env.NEXT_PUBLIC_PUBLIC_KEY
-            );
+            await SendEmail(data);
 
             reset();
             toasterSuccess(t("toaster.success"));
