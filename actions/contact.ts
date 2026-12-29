@@ -1,5 +1,6 @@
 "use server";
 
+import { getLocale } from "next-intl/server";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
@@ -29,11 +30,13 @@ export async function SendEmail(variables: ContactBody) {
 }
 
 export async function SendWelcomeEmail(variables: ContactBody) {
+  const locale = await getLocale();
+  
   const { error } = await resend.emails.send({
     from: `Anas Attoum <contact@anas-attoum.com>`,
     to: variables.email,
     template: {
-      id: process.env.EMAIL_WELCOME_API_ID!,
+      id: process.env[`EMAIL_WELCOME_API_ID_${locale.toLocaleUpperCase()}`]!,
       variables: { name: variables.name },
     },
   });
